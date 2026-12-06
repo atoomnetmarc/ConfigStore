@@ -1,0 +1,11 @@
+{
+  "name": "ConfigStore",
+  "version": "2026.12.1",
+  "description": "Arduino-free typed configuration store with a storage seam, app-specific extensions and an optional SerialCLI adapter.",
+  "keywords": "config, nvs, preferences, settings, cli",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "srcDir": "src"
+  }
+}
