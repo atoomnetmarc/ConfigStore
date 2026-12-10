@@ -40,6 +40,7 @@ namespace config {
 
     bool ConfigStore::begin(Extension *extension) {
         _extension = extension;
+        _wifiCount = 0;
 
         char buffer[256];
         if (_storage.getString("hostname", buffer, sizeof(buffer))) {
@@ -88,7 +89,7 @@ namespace config {
     }
 
     bool ConfigStore::setHostname(const char *name) {
-        if (name == nullptr || name[0] == '\0') {
+        if (name == nullptr || name[0] == '\0' || std::strlen(name) >= sizeof(_hostname)) {
             return false;
         }
 

@@ -36,10 +36,10 @@ namespace config {
             }
 
             bool getString(const char *key, char *out, size_t outSize) override {
-                String value = _prefs.getString(key, "");
-                if (value.length() == 0) {
+                if (!_prefs.isKey(key)) {
                     return false;
                 }
+                String value = _prefs.getString(key, "");
                 size_t len = value.length();
                 if (len >= outSize) {
                     len = outSize - 1;
@@ -50,7 +50,7 @@ namespace config {
             }
 
             bool putString(const char *key, const char *value) override {
-                return _prefs.putString(key, value) > 0;
+                return _prefs.putString(key, value) == std::strlen(value) && _prefs.isKey(key);
             }
 
             bool getBool(const char *key, bool defaultValue) override {

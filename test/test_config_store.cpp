@@ -142,6 +142,28 @@ namespace {
         assert(std::string(reloaded.wifiNetwork(1).ssid) == "guest");
     }
 
+    /* Verify that a second begin() does not duplicate WiFi networks. */
+    void testBeginReload() {
+        MemoryStorage storage;
+        config::ConfigStore store(storage);
+        config::WifiNetwork network = {};
+        std::strcpy(network.ssid, "home");
+        assert(store.setWifiNetworks(&network, 1));
+        assert(store.begin());
+        assert(store.begin());
+        assert(store.wifiNetworkCount() == 1);
+    }
+
+    /* Verify that a hostname longer than the buffer is rejected. */
+    void testHostnameTooLong() {
+        MemoryStorage storage;
+        config::ConfigStore store(storage);
+        assert(store.begin());
+        assert(store.setHostname("device-1"));
+        assert(!store.setHostname("0123456789012345678901234567890123"));
+        assert(std::string(store.hostname()) == "device-1");
+    }
+
     /* Verify that an extension loads and clears with the core. */
     void testExtension() {
         MemoryStorage storage;
@@ -190,6 +212,8 @@ namespace {
 int main() {
     testDefaults();
     testPersistence();
+    testBeginReload();
+    testHostnameTooLong();
     testExtension();
     testTypedStorage();
     testCliAdapter();
