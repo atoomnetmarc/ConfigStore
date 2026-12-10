@@ -164,6 +164,22 @@ namespace {
         assert(std::string(store.hostname()) == "device-1");
     }
 
+    /* Verify that an empty hostname removes the stored name and falls back to the default. */
+    void testDefaultHostname() {
+        MemoryStorage storage;
+        config::ConfigStore store(storage);
+        assert(store.begin());
+        assert(store.setHostname(""));
+        store.setDefaultHostname("device-default");
+        assert(std::string(store.hostname()) == "device-default");
+        assert(store.setHostname("device-1"));
+        assert(std::string(store.hostname()) == "device-1");
+        assert(store.setHostname(""));
+        assert(std::string(store.hostname()) == "device-default");
+        char buffer[33];
+        assert(!storage.getString("hostname", buffer, sizeof(buffer)));
+    }
+
     /* Verify that an extension loads and clears with the core. */
     void testExtension() {
         MemoryStorage storage;
@@ -214,6 +230,7 @@ int main() {
     testPersistence();
     testBeginReload();
     testHostnameTooLong();
+    testDefaultHostname();
     testExtension();
     testTypedStorage();
     testCliAdapter();

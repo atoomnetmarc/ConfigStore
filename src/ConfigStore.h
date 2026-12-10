@@ -115,11 +115,14 @@ namespace config {
         /* Load persisted values and attach an optional extension. */
         bool begin(Extension *extension = nullptr);
 
-        /* Return the configured hostname. */
+        /* Return the stored hostname, or the default hostname when none is stored. */
         const char *hostname() const;
 
-        /* Persist a hostname; return false when the name is empty or too long. */
+        /* Persist a hostname; an empty name removes it. Return false when the name is too long. */
         bool setHostname(const char *name);
+
+        /* Set the hostname that applies when none is stored; it is not persisted. */
+        void setDefaultHostname(const char *name);
 
         /* Return true when a password hash is stored. */
         bool passwordConfigured() const;
@@ -158,6 +161,7 @@ namespace config {
         Storage &_storage;
         Extension *_extension;
         char _hostname[33];
+        char _defaultHostname[33];
         char _passwordHash[129];
         char _sessionToken[33];
         WifiNetwork _wifi[CFG_MAX_WIFI_NETWORKS];

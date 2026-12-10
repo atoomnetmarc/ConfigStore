@@ -35,7 +35,7 @@ namespace config {
     }
 
     ConfigStore::ConfigStore(Storage &storage)
-        : _storage(storage), _extension(nullptr), _hostname{}, _passwordHash{}, _sessionToken{}, _wifi{}, _wifiCount(0), _time{} {
+        : _storage(storage), _extension(nullptr), _hostname{}, _defaultHostname{}, _passwordHash{}, _sessionToken{}, _wifi{}, _wifiCount(0), _time{} {
     }
 
     bool ConfigStore::begin(Extension *extension) {
@@ -85,16 +85,24 @@ namespace config {
     }
 
     const char *ConfigStore::hostname() const {
-        return _hostname;
+        return _hostname[0] != '\0' ? _hostname : _defaultHostname;
     }
 
     bool ConfigStore::setHostname(const char *name) {
-        if (name == nullptr || name[0] == '\0' || std::strlen(name) >= sizeof(_hostname)) {
+        if (name == nullptr || std::strlen(name) >= sizeof(_hostname)) {
             return false;
         }
 
+        bool stored = _hostname[0] != '\0';
         copyString(_hostname, sizeof(_hostname), name);
+        if (name[0] == '\0') {
+            return !stored || _storage.remove("hostname");
+        }
         return _storage.putString("hostname", _hostname);
+    }
+
+    void ConfigStore::setDefaultHostname(const char *name) {
+        copyString(_defaultHostname, sizeof(_defaultHostname), name);
     }
 
     bool ConfigStore::passwordConfigured() const {

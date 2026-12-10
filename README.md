@@ -5,6 +5,7 @@ A running firmware needs one place where its settings live. ConfigStore gives yo
 ## What you get
 
 - Typed getters and setters for hostname, WiFi networks, time settings, a password hash and a session token.
+- A default hostname that the app sets at boot. It is not persisted and applies while no hostname is stored. Setting an empty hostname removes the stored name.
 - A `Storage` interface with string and typed methods. The core never includes a platform header.
 - ESP32 and ESP8266 implementations in [`src/esp32/PreferencesStorage.h`](src/esp32/PreferencesStorage.h), [`src/esp8266/LittleFsFileStorage.h`](src/esp8266/LittleFsFileStorage.h) and [`src/esp8266/LittleFsJsonStorage.h`](src/esp8266/LittleFsJsonStorage.h). The ESP8266 headers cover one file per key and one JSON document. Other platforms supply their own header or a custom `Storage` subclass.
 - An `Extension` hook for app-specific keys without duplicating the core.
