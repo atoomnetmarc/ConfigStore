@@ -1,5 +1,7 @@
 # ConfigStore
 
+![](SerialCli-using-ConfigStore.png)
+
 A running firmware needs one place where its settings live. ConfigStore gives you a typed, NVS-backed store with compile-time sized buffers, a storage seam for host tests, and an optional command adapter for SerialCLI.
 
 ## What you get
