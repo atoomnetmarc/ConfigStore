@@ -7,15 +7,13 @@
 ## Core Rules
 
 - **Hobby-grade project** - Be gentle with advice. Be honest if the code smells.
-- **Update docs on code change** - Check any `.md` file when the code changes. README.md and the docs/ rule files must stay in sync with the code.
+- **Update docs on code change** - Check any `.md` file when the code changes. README.md must stay in sync with the code.
 
 ## Quick Reference
 
-All detailed coding rules are in the rule files under [docs/](docs/). Key reminders:
-
 - Detect and match existing file coding style
 - Run `/usr/bin/clang-format` (project `.clang-format`) on new/modified `.c` and `.h` files when done editing
-- No changelogs, phase markers, or technical decisions in source comments: changelogs belong in git commit messages, "Fase X" markers belong nowhere, and technical decisions belong in the rule files under docs/
+- No changelogs, phase markers, or technical decisions in source comments: changelogs belong in git commit messages, "Fase X" markers belong nowhere, and technical decisions belong in the documentation
 - Every `.c` and `.h` file must contain the copyright header with SPDX license identifier
 - Every function must have a (possibly 1-line) description of what it does
 - Before writing new code, search for existing functionality to prevent code duplication
