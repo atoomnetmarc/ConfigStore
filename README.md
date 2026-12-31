@@ -20,6 +20,8 @@ The [`example-project`](example-project/src/main.cpp) sketch shows the `Preferen
 
 ## Demo
 
+Try ConfigStore in your browser: <https://atoomnetmarc.github.io/ConfigStore/>
+
 The demo runs the example project on an emulated ESP32-C5 in your browser. See [how to build it and how it works](demo/README.md).
 
 ## Testing
