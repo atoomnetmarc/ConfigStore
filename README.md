@@ -18,6 +18,10 @@ A running firmware needs one place where its settings live. ConfigStore gives yo
 
 The [`example-project`](example-project/src/main.cpp) sketch shows the `Preferences` adapter, the extension hook and the CLI registration on a seeed_xiao_esp32c5.
 
+## Demo
+
+The demo runs the example project on an emulated ESP32-C5 in your browser. See [how to build it and how it works](demo/README.md).
+
 ## Testing
 
 Run `make test` to build and run the host tests with the system C++ compiler.

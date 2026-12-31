@@ -1,0 +1,7 @@
+key,type,encoding,value
+example,namespace,,
+wifi0_ssid,data,string,Example-Home
+wifi0_pass,data,string,example-password
+wifi1_ssid,data,string,Example-Workshop
+wifi1_pass,data,string,example-password
+timezone,data,string,"CET-1CEST,M3.5.0,M10.5.0/3"
