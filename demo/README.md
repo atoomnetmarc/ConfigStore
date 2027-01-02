@@ -2,6 +2,8 @@
 
 This demo runs the firmware of the [example project](../example-project/src/main.cpp) on an emulated ESP32-C5 in the browser. The page shows the XIAO ESP32-C5 board and the serial console. The visitor sets a hostname, restarts the device and sees that the hostname is still there. The visitor installs nothing.
 
+`www/demo.css` gives the page the look of [DevicePortal](https://github.com/atoomnetmarc/DevicePortal).
+
 ## Build and run
 
 You need PlatformIO, Python 3 and curl.
